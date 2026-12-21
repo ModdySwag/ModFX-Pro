@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(760px 500px at 50% 23%, #165a5e 0%, rgba(22,90,94,0) 70%), linear-gradient(155deg, #0b2f31 0%, #061a1c 56%, #030f11 100%); color: #f4ecd8; font-family: "Barlow Condensed", sans-serif; }
+    #s06-grain { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0px, rgba(255,255,255,.028) 1px, transparent 1px, transparent 4px); }
+    #s06-top { position: absolute; left: 0; right: 0; top: 44px; height: 1px; background: linear-gradient(90deg, rgba(192,149,88,0), rgba(192,149,88,.65) 14%, rgba(192,149,88,.65) 86%, rgba(192,149,88,0)); }
+    #s06-bot { position: absolute; left: 0; right: 0; bottom: 45px; height: 1px; background: linear-gradient(90deg, rgba(85,222,196,0), rgba(85,222,196,.42) 14%, rgba(85,222,196,.42) 86%, rgba(85,222,196,0)); }
+    #s06-halo { position: absolute; left: 827px; top: 96px; width: 266px; height: 266px; border-radius: 50%; background: radial-gradient(circle, rgba(255,180,84,.28) 0%, rgba(255,180,84,.11) 42%, rgba(255,180,84,0) 72%); opacity: 0; }
+    #s06-mark { position: absolute; left: 858px; top: 128px; width: 204px; height: 204px; border-radius: 42px; overflow: hidden; box-shadow: 0 24px 50px rgba(0,0,0,.56), 0 0 0 1px rgba(226,190,125,.25); }
+    #s06-mark img { display: block; width: 100%; height: 100%; }
+    #s06-namewrap { position: absolute; left: 0; right: 0; top: 375px; text-align: center; }
+    #s06-name { display: inline-block; font: 700 250px/.82 "Barlow Condensed", sans-serif; letter-spacing: -2px; color: #f4ecd8; text-shadow: 9px 9px 0 rgba(163,92,28,.62), 14px 14px 0 rgba(0,0,0,.24); white-space: nowrap; }
+    #s06-name em { font-style: normal; color: #ffb454; margin-left: 28px; }
+    #s06-tag { position: absolute; left: 0; right: 0; top: 610px; text-align: center; font: 600 63px/1 "Barlow Condensed", sans-serif; letter-spacing: 1.4px; color: #e2dac5; }
+    #s06-rule { position: absolute; left: 700px; top: 701px; width: 520px; height: 2px; background: linear-gradient(90deg, rgba(184,139,81,.08), #bf9556 50%, rgba(184,139,81,.08)); transform-origin: center; }
+    #s06-cta { position: absolute; left: 532px; top: 739px; width: 856px; height: 82px; border-radius: 9px; background: linear-gradient(180deg, #ffc06a 0%, #ffad44 100%); box-shadow: 0 12px 28px rgba(0,0,0,.36), inset 0 -3px 0 rgba(107,59,13,.34), inset 0 1px 0 rgba(255,255,255,.42); display: flex; align-items: center; justify-content: center; gap: 22px; color: #072325; font: 600 29px/1 "Plex Mono", monospace; letter-spacing: 2.2px; white-space: nowrap; }
+    #s06-cta i { display: block; width: 12px; height: 12px; border-radius: 50%; background: #0a2a2c; }
+    #s06-cta b { font-weight: 600; }
+    #s06-cta span.sp { opacity: .55; }
+    #s06-url { position: absolute; left: 0; right: 0; top: 862px; text-align: center; font: 500 28px/1 "Plex Mono", monospace; letter-spacing: 2px; color: #9bd2c7; }
+    #s06-foot { position: absolute; left: 0; right: 0; top: 922px; text-align: center; font: 500 28px/1 "Plex Mono", monospace; letter-spacing: 2px; color: #83afa5; }
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1920" data-height="1080">
+    <div id="s06-grain"></div><div id="s06-top"></div><div id="s06-bot"></div>
+    <div id="s06-halo"></div>
+    <div id="s06-mark"><img src="assets/icon-256.png" alt="ModFX Pro icon: a brass knob on a teal plate"></div>
+    <div id="s06-namewrap"><div id="s06-name">MODFX<em>PRO</em></div></div>
+    <div id="s06-tag">GLITCH ENGINE IN. SIX FX SLOTS OUT.</div>
+    <div id="s06-rule"></div>
+    <div id="s06-cta"><i></i><b>DOWNLOAD v1.0.0</b><span class="sp">/</span><span>MODDYS.NET/MODFX</span></div>
+    <div id="s06-url">VST3 + STANDALONE&nbsp;&nbsp;/&nbsp;&nbsp;WINDOWS x64&nbsp;&nbsp;/&nbsp;&nbsp;79 PRESETS</div>
+    <div id="s06-foot">MODDY AUDIO&nbsp;&nbsp;/&nbsp;&nbsp;MODEL MFP-01&nbsp;&nbsp;/&nbsp;&nbsp;2026</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s06-mark", { opacity: 1, scale: 0.72, rotation: -15 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.54, ease: "back.out(1.9)" }, 0.0);
+      tl.fromTo("#s06-halo", { opacity: 0, scale: 0.62, transformOrigin: "center center" }, { opacity: 1, scale: 1, duration: 0.48, ease: "power2.out" }, 0.04);
+      tl.to("#s06-halo", { scale: 1.18, opacity: 0.45, duration: 1.4, ease: "sine.inOut" }, 0.58);
+      tl.fromTo("#s06-name", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.62, ease: "power4.inOut" }, 0.15);
+      tl.fromTo("#s06-tag", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.34, ease: "power2.out" }, 0.57);
+      tl.fromTo("#s06-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.34, ease: "power2.out" }, 0.69);
+      tl.fromTo("#s06-cta", { opacity: 0, scale: 0.84, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.42, ease: "back.out(1.7)" }, 0.86);
+      tl.fromTo("#s06-url", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 1.03);
+      tl.fromTo("#s06-foot", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, 1.14);
+      window.__timelines["s06"] = tl;
+    })();
+  </script>
+</template>

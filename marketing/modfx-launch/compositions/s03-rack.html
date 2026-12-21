@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(1050px 500px at 75% 40%, #12484a 0%, rgba(18,72,74,0) 68%), linear-gradient(160deg, #082426 0%, #041315 60%, #061c1d 100%); color: #f4ecd8; font-family: "Barlow Condensed", sans-serif; }
+    #s03-grain { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.027) 0px, rgba(255,255,255,.027) 1px, transparent 1px, transparent 4px); }
+    #s03-topline { position: absolute; left: 0; right: 0; top: 34px; height: 1px; background: linear-gradient(90deg, rgba(85,222,196,0), rgba(85,222,196,.52) 15%, rgba(85,222,196,.52) 85%, rgba(85,222,196,0)); }
+    #s03-kicker { position: absolute; left: 94px; top: 66px; font: 600 29px/1 "Plex Mono", monospace; letter-spacing: 4px; color: #ffb454; }
+    #s03-title1 { position: absolute; left: 89px; top: 108px; font: 700 156px/.82 "Barlow Condensed", sans-serif; letter-spacing: -1px; color: #f4ecd8; white-space: nowrap; }
+    #s03-title2 { position: absolute; left: 89px; top: 240px; font: 700 156px/.82 "Barlow Condensed", sans-serif; letter-spacing: -1px; color: #ffb454; white-space: nowrap; text-shadow: 4px 5px 0 rgba(0,0,0,.24); }
+    #s03-note { position: absolute; left: 1240px; top: 164px; width: 560px; font: 600 55px/1.04 "Barlow Condensed", sans-serif; letter-spacing: .2px; color: #c6dcd4; }
+    #s03-note em { font-style: normal; color: #ffb454; }
+    #s03-note-rule { position: absolute; left: 1242px; top: 148px; width: 82px; height: 5px; background: #c79353; }
+    #s03-frame { position: absolute; left: 290px; top: 372px; width: 1340px; height: 832px; border: 2px solid #bf9556; border-radius: 16px; overflow: hidden; background: #051718; box-shadow: 0 38px 85px rgba(0,0,0,.58), 0 0 0 8px rgba(14,56,56,.55); }
+    #s03-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    #s03-glass { position: absolute; inset: 0; background: linear-gradient(114deg, rgba(255,255,255,.065) 0%, rgba(255,255,255,0) 21%); pointer-events: none; }
+    #s03-ring { position: absolute; left: 23px; top: 154px; width: 1285px; height: 114px; border: 3px solid #ffb454; border-radius: 12px; box-shadow: 0 0 24px rgba(255,180,84,.42), inset 0 0 24px rgba(255,180,84,.08); opacity: 0; }
+    #s03-rail { position: absolute; left: 42px; top: 392px; width: 5px; height: 670px; background: linear-gradient(180deg, #ffb454, rgba(255,180,84,0)); opacity: .86; }
+  </style>
+  <div id="root" data-composition-id="s03" data-width="1920" data-height="1080">
+    <div id="s03-grain"></div>
+    <div id="s03-topline"></div>
+    <div id="s03-rail"></div>
+    <div id="s03-kicker">01&nbsp;&nbsp;/&nbsp;&nbsp;FX RACK</div>
+    <div id="s03-title1">SIX SLOTS.</div>
+    <div id="s03-title2">EIGHTEEN EFFECTS.</div>
+    <div id="s03-note-rule"></div>
+    <div id="s03-note">Reorder the chain. <em>Every slot</em> has its own 16-step gate.</div>
+    <div id="s03-frame" data-layout-allow-overflow>
+      <img src="assets/images/rack-teal.png" alt="ModFX Pro FX RACK page in Teal Anodise">
+      <div id="s03-ring"></div>
+      <div id="s03-glass"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s03-title1", { clipPath: "inset(0 66% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.44, ease: "power4.inOut" }, 0.0);
+      tl.fromTo("#s03-title2", { opacity: 0.3, x: -48 }, { opacity: 1, x: 0, duration: 0.42, ease: "power3.out" }, 0.10);
+      tl.fromTo("#s03-kicker", { opacity: 1, x: -10 }, { opacity: 1, x: 0, duration: 0.26, ease: "power2.out" }, 0.02);
+      tl.fromTo("#s03-note-rule", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.28, ease: "power2.out" }, 0.36);
+      tl.fromTo("#s03-note", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.34, ease: "power2.out" }, 0.40);
+      tl.fromTo("#s03-frame", { opacity: 0.55, y: 76, scale: 1.04 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out" }, 0.02);
+      tl.fromTo("#s03-ring", { opacity: 0, scale: 0.965, transformOrigin: "center center" }, { opacity: 1, scale: 1, duration: 0.36, ease: "power2.out" }, 1.12);
+      tl.to("#s03-ring", { opacity: 0.55, duration: 0.45, ease: "sine.inOut" }, 1.7);
+      tl.to("#s03-ring", { opacity: 1, duration: 0.38, ease: "sine.inOut" }, 2.25);
+      tl.fromTo("#s03-frame", { scale: 1, y: 0 }, { scale: 1.036, y: -7, duration: 3.25, ease: "sine.inOut", immediateRender: false }, 0.68);
+      window.__timelines["s03"] = tl;
+    })();
+  </script>
+</template>

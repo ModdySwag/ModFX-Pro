@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(900px 620px at 14% 25%, #12474a 0%, rgba(18,71,74,0) 66%), linear-gradient(135deg, #0b3032 0%, #061a1c 48%, #031012 100%); color: #f4ecd8; font-family: "Barlow Condensed", sans-serif; }
+    #s01-grain { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0px, rgba(255,255,255,.028) 1px, transparent 1px, transparent 4px); }
+    #s01-topline { position: absolute; left: 0; right: 0; top: 36px; height: 1px; background: linear-gradient(90deg, rgba(192,149,88,0), rgba(192,149,88,.65) 14%, rgba(192,149,88,.65) 86%, rgba(192,149,88,0)); }
+    #s01-bottomline { position: absolute; left: 0; right: 0; bottom: 38px; height: 1px; background: linear-gradient(90deg, rgba(85,222,196,0), rgba(85,222,196,.42) 14%, rgba(85,222,196,.42) 86%, rgba(85,222,196,0)); }
+    #s01-kicker { position: absolute; left: 90px; top: 110px; display: flex; align-items: center; gap: 17px; font: 600 30px/1 "Plex Mono", monospace; letter-spacing: 4.2px; color: #8fd9cb; }
+    #s01-kicker i { display: block; width: 16px; height: 16px; border-radius: 50%; background: #ffb454; box-shadow: 0 0 18px rgba(255,180,84,.65); }
+    #s01-glitch { position: absolute; left: 82px; top: 182px; font: 700 252px/.82 "Barlow Condensed", sans-serif; letter-spacing: -2px; color: #f4ecd8; text-shadow: 10px 10px 0 #a55d1d, 17px 17px 0 rgba(0,0,0,.34); }
+    #s01-engine { position: absolute; left: 90px; top: 448px; font: 700 172px/.82 "Barlow Condensed", sans-serif; letter-spacing: -1px; color: #ffb454; text-shadow: 4px 5px 0 rgba(0,0,0,.35); white-space: nowrap; }
+    #s01-rule { position: absolute; left: 92px; top: 652px; width: 430px; height: 2px; background: linear-gradient(90deg, #b88b51, rgba(184,139,81,.1)); transform-origin: left center; }
+    #s01-sub { position: absolute; left: 90px; top: 689px; font: 600 28px/1.2 "Plex Mono", monospace; letter-spacing: 3.2px; color: #e9dcc1; white-space: nowrap; }
+    #s01-sub span { color: #65d9c4; }
+    #s01-meta { position: absolute; left: 90px; top: 746px; display: flex; flex-direction: column; align-items: flex-start; gap: 11px; font: 500 28px/1 "Plex Mono", monospace; letter-spacing: 1.6px; color: #9acac0; white-space: nowrap; }
+    #s01-meta b { color: #ffb454; font-weight: 600; }
+    #s01-meta span { display: block; }
+    #s01-shot { position: absolute; left: 760px; top: 174px; width: 1160px; height: 720px; border: 2px solid #c99b57; border-radius: 17px; overflow: hidden; background: #061a1c; box-shadow: 0 38px 80px rgba(0,0,0,.58), 0 0 0 8px rgba(10,48,49,.65); }
+    #s01-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    #s01-glass { position: absolute; inset: 0; background: linear-gradient(116deg, rgba(255,255,255,.075) 0%, rgba(255,255,255,0) 24%); pointer-events: none; }
+    #s01-led { position: absolute; left: 732px; top: 197px; width: 13px; height: 13px; border-radius: 50%; background: #ffb454; box-shadow: 0 0 20px rgba(255,180,84,.8); }
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1920" data-height="1080">
+    <div id="s01-grain"></div>
+    <div id="s01-topline"></div>
+    <div id="s01-bottomline"></div>
+    <div id="s01-kicker"><i></i>MODDY AUDIO&nbsp;&nbsp;/&nbsp;&nbsp;MODEL MFP-01</div>
+    <h1 id="s01-glitch">GLITCH</h1>
+    <div id="s01-engine">ENGINE IN.</div>
+    <div id="s01-rule"></div>
+    <div id="s01-sub">TEMPO-SYNCED <span>/</span> SIX FX SLOTS OUT.</div>
+    <div id="s01-meta"><b>VST3 + STANDALONE</b><span>WINDOWS x64&nbsp;&nbsp;/&nbsp;&nbsp;v1.0.0</span></div>
+    <div id="s01-led"></div>
+    <div id="s01-shot"><img src="assets/images/perform-teal.png" alt="ModFX Pro PERFORM page in Teal Anodise"><div id="s01-glass"></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s01-shot", { x: 75, opacity: 1, scale: 1.035 }, { x: 0, opacity: 1, scale: 1, duration: 0.55, ease: "power3.out" }, 0);
+      tl.fromTo("#s01-glitch", { x: -35 }, { x: 0, duration: 0.36, ease: "power4.out" }, 0);
+      tl.to("#s01-glitch", { x: 15, duration: 0.045, yoyo: true, repeat: 3, ease: "none" }, 0.38);
+      tl.fromTo("#s01-kicker", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0.05);
+      tl.fromTo("#s01-engine", { opacity: 0, x: -105 }, { opacity: 1, x: 0, duration: 0.34, ease: "power3.out" }, 0.18);
+      tl.fromTo("#s01-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.34, ease: "power2.out" }, 0.38);
+      tl.fromTo("#s01-sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.46);
+      tl.fromTo("#s01-meta", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.57);
+      tl.to("#s01-shot", { scale: 1.018, x: -7, duration: 2.25, ease: "sine.inOut" }, 0.68);
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>

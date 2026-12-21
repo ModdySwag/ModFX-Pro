@@ -1,0 +1,27 @@
+# build output
+build/
+dist/
+
+# vendored pluginval download + logs
+tools/pluginval/
+tools/pluginval.zip
+tools/*.log
+*.log
+
+# local scratch
+snaps/
+tmp-shots/
+*.user
+.vs/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# HyperFrames local history, renders cache and snapshots
+.hyperframes/
+node_modules/
+
+# local release exports beside the HyperFrames source
+docs/media/*.mp4.tmp
+

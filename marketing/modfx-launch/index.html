@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <title>ModFX Pro — launch film</title>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/BarlowCondensed-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; }
+    @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/BarlowCondensed-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; }
+    @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/BarlowCondensed-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; }
+    @font-face { font-family: "Plex Mono"; src: url("assets/fonts/IBMPlexMono-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; }
+    @font-face { font-family: "Plex Mono"; src: url("assets/fonts/IBMPlexMono-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1920px; height: 1080px; overflow: hidden; background: #041214; }
+    #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #041214; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="22" data-fps="30" data-width="1920" data-height="1080">
+    <div id="s01" class="clip" data-composition-id="s01" data-composition-src="compositions/s01-glitch.html" data-start="0" data-duration="3" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+    <div id="s02" class="clip" data-composition-id="s02" data-composition-src="compositions/s02-reveal.html" data-start="3" data-duration="3" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+    <div id="s03" class="clip" data-composition-id="s03" data-composition-src="compositions/s03-rack.html" data-start="6" data-duration="4" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+    <div id="s04" class="clip" data-composition-id="s04" data-composition-src="compositions/s04-morph.html" data-start="10" data-duration="4" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+    <div id="s05" class="clip" data-composition-id="s05" data-composition-src="compositions/s05-themes.html" data-start="14" data-duration="4" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+    <div id="s06" class="clip" data-composition-id="s06" data-composition-src="compositions/s06-endcard.html" data-start="18" data-duration="4" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+    <audio id="modfx-score" src="assets/audio/modfx-launch-score.wav" data-start="0" data-duration="22" data-volume="0.9"></audio>
+  </div>
+  <script>
+    (function () {
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    })();
+  </script>
+</body>
+</html>

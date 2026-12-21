@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(1000px 650px at 50% 65%, #123b3c 0%, rgba(18,59,60,0) 73%), linear-gradient(160deg, #071e20 0%, #030e10 62%, #07191a 100%); color: #f4ecd8; font-family: "Barlow Condensed", sans-serif; }
+    #s05-grain { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.024) 0px, rgba(255,255,255,.024) 1px, transparent 1px, transparent 4px); }
+    #s05-topline { position: absolute; left: 0; right: 0; top: 34px; height: 1px; background: linear-gradient(90deg, rgba(85,222,196,0), rgba(85,222,196,.5) 15%, rgba(85,222,196,.5) 85%, rgba(85,222,196,0)); }
+    .s05-layer { position: absolute; inset: 0; }
+    #s05-bone, #s05-onyx { opacity: 0; }
+    .s05-frame { position: absolute; left: 300px; top: 307px; width: 1320px; height: 819px; border-radius: 16px; overflow: hidden; border: 2px solid #42c9ba; background: #051718; box-shadow: 0 34px 78px rgba(0,0,0,.58), 0 0 0 8px rgba(10,42,42,.56); }
+    .s05-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .s05-glass { position: absolute; inset: 0; background: linear-gradient(116deg, rgba(255,255,255,.065) 0%, rgba(255,255,255,0) 24%); pointer-events: none; }
+    #s05-bone .s05-frame { border-color: #d2af7c; box-shadow: 0 34px 78px rgba(0,0,0,.58), 0 0 0 8px rgba(94,72,45,.36); }
+    #s05-onyx .s05-frame { border-color: #9bbbc7; box-shadow: 0 34px 78px rgba(0,0,0,.58), 0 0 0 8px rgba(57,79,88,.4); }
+    .s05-label { position: absolute; right: 98px; top: 122px; text-align: right; font: 600 36px/1 "Plex Mono", monospace; letter-spacing: 3px; color: #6ce7d2; }
+    #s05-bone .s05-label { color: #ffcf8b; } #s05-onyx .s05-label { color: #add9e6; }
+    #s05-kicker { position: absolute; left: 92px; top: 62px; font: 600 29px/1 "Plex Mono", monospace; letter-spacing: 3.8px; color: #ffb454; z-index: 10; }
+    #s05-h1 { position: absolute; left: 88px; top: 98px; font: 700 123px/.86 "Barlow Condensed", sans-serif; letter-spacing: -.2px; color: #f4ecd8; white-space: nowrap; z-index: 9; }
+    #s05-h2 { position: absolute; left: 89px; top: 199px; font: 700 123px/.86 "Barlow Condensed", sans-serif; letter-spacing: -.2px; color: #ffb454; white-space: nowrap; z-index: 9; text-shadow: 4px 4px 0 rgba(0,0,0,.24); }
+    .s05-bar { position: absolute; top: 323px; height: 4px; width: 116px; z-index: 11; }
+    #s05-b1 { left: 38px; background: #37c4b2; } #s05-b2 { left: 38px; top: 331px; background: #a58a60; width: 84px; } #s05-b3 { left: 38px; top: 339px; background: #7995a0; width: 52px; }
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1920" data-height="1080">
+    <div id="s05-grain"></div><div id="s05-topline"></div>
+    <div id="s05-layer-teal" class="s05-layer">
+      <div id="s05-frame-teal" class="s05-frame" data-layout-allow-overflow><img src="assets/images/perform-teal.png" alt="ModFX Pro in Teal Anodise"><div class="s05-glass"></div></div>
+      <div class="s05-label">TEAL ANODISE</div>
+    </div>
+    <div id="s05-bone" class="s05-layer">
+      <div id="s05-frame-bone" class="s05-frame" data-layout-allow-overflow><img src="assets/images/perform-bone.png" alt="ModFX Pro in Bone and Walnut"><div class="s05-glass"></div></div>
+      <div class="s05-label">BONE &amp; WALNUT</div>
+    </div>
+    <div id="s05-onyx" class="s05-layer">
+      <div id="s05-frame-onyx" class="s05-frame" data-layout-allow-overflow><img src="assets/images/perform-onyx.png" alt="ModFX Pro in Onyx and Steel"><div class="s05-glass"></div></div>
+      <div class="s05-label">ONYX &amp; STEEL</div>
+    </div>
+    <div id="s05-b1" class="s05-bar"></div><div id="s05-b2" class="s05-bar"></div><div id="s05-b3" class="s05-bar"></div>
+    <div id="s05-kicker">04&nbsp;&nbsp;/&nbsp;&nbsp;THREE COMPLETE THEMES</div>
+    <div id="s05-h1">THREE FINISHES.</div>
+    <div id="s05-h2">ONE MACHINE.</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s05-h1", { clipPath: "inset(0 80% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.44, ease: "power4.inOut" }, 0.0);
+      tl.fromTo("#s05-h2", { opacity: 0.25, x: -35 }, { opacity: 1, x: 0, duration: 0.36, ease: "power3.out" }, 0.08);
+      tl.fromTo("#s05-kicker", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.24 }, 0.02);
+      tl.fromTo(".s05-bar", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.28, stagger: 0.06, ease: "power2.out" }, 0.34);
+      tl.fromTo("#s05-frame-teal", { scale: 1.038 }, { scale: 1, duration: 0.42, ease: "power2.out" }, 0.06);
+      tl.to("#s05-layer-teal", { opacity: 0, duration: 0.10, ease: "power1.in" }, 1.16);
+      tl.fromTo("#s05-bone", { opacity: 0 }, { opacity: 1, duration: 0.14, ease: "power1.out" }, 1.27);
+      tl.fromTo("#s05-frame-bone", { scale: 1.035 }, { scale: 1, duration: 0.48, ease: "power2.out" }, 1.27);
+      tl.to("#s05-bone", { opacity: 0, duration: 0.10, ease: "power1.in" }, 2.50);
+      tl.fromTo("#s05-onyx", { opacity: 0 }, { opacity: 1, duration: 0.14, ease: "power1.out" }, 2.62);
+      tl.fromTo("#s05-frame-onyx", { scale: 1.035 }, { scale: 1, duration: 0.52, ease: "power2.out" }, 2.62);
+      tl.to("#s05-frame-onyx", { scale: 1.018, duration: 0.85, ease: "sine.inOut" }, 3.15);
+      window.__timelines["s05"] = tl;
+    })();
+  </script>
+</template>

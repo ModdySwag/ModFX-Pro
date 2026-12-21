@@ -1,0 +1,69 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(900px 650px at 83% 54%, rgba(153,103,42,.36) 0%, rgba(153,103,42,0) 66%), linear-gradient(142deg, #0a2d2f 0%, #05191b 54%, #031113 100%); color: #f4ecd8; font-family: "Barlow Condensed", sans-serif; }
+    #s04-grain { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.026) 0px, rgba(255,255,255,.026) 1px, transparent 1px, transparent 4px); }
+    #s04-topline { position: absolute; left: 0; right: 0; top: 35px; height: 1px; background: linear-gradient(90deg, rgba(192,149,88,0), rgba(192,149,88,.62) 15%, rgba(192,149,88,.62) 85%, rgba(192,149,88,0)); }
+    #s04-kicker { position: absolute; left: 90px; top: 114px; font: 600 29px/1 "Plex Mono", monospace; letter-spacing: 4px; color: #ffb454; }
+    #s04-h1 { position: absolute; left: 83px; top: 175px; font: 700 201px/.82 "Barlow Condensed", sans-serif; letter-spacing: -1px; color: #f4ecd8; }
+    #s04-h2 { position: absolute; left: 88px; top: 336px; font: 700 201px/.82 "Barlow Condensed", sans-serif; letter-spacing: -1px; color: #ffb454; text-shadow: 5px 6px 0 rgba(0,0,0,.28); }
+    #s04-rule { position: absolute; left: 92px; top: 519px; width: 438px; height: 3px; background: linear-gradient(90deg, #c39554, rgba(195,149,84,.12)); transform-origin: left center; }
+    #s04-copy { position: absolute; left: 90px; top: 552px; width: 475px; font: 500 54px/1.05 "Barlow Condensed", sans-serif; color: #c5dad2; letter-spacing: .2px; }
+    #s04-copy b { color: #ffb454; font-weight: 600; }
+    .s04-bar-label { position: absolute; left: 92px; font: 600 28px/1 "Plex Mono", monospace; letter-spacing: 1.2px; white-space: nowrap; }
+    #s04-xl { top: 733px; color: #ffb454; } #s04-yl { top: 823px; color: #5be3ca; }
+    .s04-track { position: absolute; left: 92px; width: 330px; height: 15px; border-radius: 8px; background: #0b2f31; border: 1px solid #1e5a57; overflow: hidden; }
+    #s04-xtrack { top: 777px; } #s04-ytrack { top: 865px; }
+    .s04-fill { position: absolute; inset: 0; border-radius: 8px; transform-origin: left center; }
+    #s04-xfill { background: linear-gradient(90deg, #e19737, #ffd184); }
+    #s04-yfill { background: linear-gradient(90deg, #2fbcae, #9af4e2); }
+    #s04-foot { position: absolute; left: 92px; top: 946px; font: 500 28px/1 "Plex Mono", monospace; letter-spacing: 1.5px; color: #8fc2b8; white-space: nowrap; }
+    #s04-frame { position: absolute; left: 620px; top: 158px; width: 1280px; height: 795px; border: 2px solid #c79654; border-radius: 16px; overflow: hidden; background: #051718; box-shadow: 0 36px 80px rgba(0,0,0,.55), 0 0 0 8px rgba(13,47,47,.6); }
+    #s04-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    #s04-glass { position: absolute; inset: 0; background: linear-gradient(118deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 24%); pointer-events: none; }
+    #s04-puck { position: absolute; left: 511px; top: 187px; width: 96px; height: 96px; border-radius: 50%; border: 3px solid #ffb454; box-shadow: 0 0 0 1px rgba(0,0,0,.25), 0 0 24px rgba(255,180,84,.78), inset 0 0 16px rgba(255,180,84,.24); opacity: 0; }
+    #s04-puck-halo { position: absolute; left: 492px; top: 168px; width: 134px; height: 134px; border-radius: 50%; border: 2px solid rgba(255,180,84,.54); opacity: 0; }
+    #s04-led { position: absolute; left: 594px; top: 181px; width: 13px; height: 13px; border-radius: 50%; background: #ffb454; box-shadow: 0 0 18px rgba(255,180,84,.8); }
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1920" data-height="1080">
+    <div id="s04-grain"></div><div id="s04-topline"></div>
+    <div id="s04-kicker">03&nbsp;&nbsp;/&nbsp;&nbsp;XY MORPH</div>
+    <div id="s04-h1">MORPH</div>
+    <div id="s04-h2">IT.</div>
+    <div id="s04-rule"></div>
+    <div id="s04-copy">One XY pad. <b>Eight scenes.</b> Blend glitch against FX.</div>
+    <div id="s04-xl" class="s04-bar-label">X&nbsp;&nbsp;→&nbsp;&nbsp;FX AMOUNT</div>
+    <div id="s04-yl" class="s04-bar-label">Y&nbsp;&nbsp;↑&nbsp;&nbsp;GLITCH AMOUNT</div>
+    <div id="s04-xtrack" class="s04-track"><div id="s04-xfill" class="s04-fill"></div></div>
+    <div id="s04-ytrack" class="s04-track"><div id="s04-yfill" class="s04-fill"></div></div>
+    <div id="s04-foot">4-WAY PAD&nbsp;/&nbsp;8 SCENES&nbsp;/&nbsp;A/B</div>
+    <div id="s04-led"></div>
+    <div id="s04-frame">
+      <img src="assets/images/morph-blend-teal.png" alt="ModFX Pro MORPH page with the XY pad at FX plus GLITCH">
+      <div id="s04-puck-halo"></div>
+      <div id="s04-puck"></div>
+      <div id="s04-glass"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s04-frame", { x: 105, opacity: 1, scale: 1.028 }, { x: 0, opacity: 1, scale: 1, duration: 0.56, ease: "power3.out" }, 0.0);
+      tl.fromTo("#s04-kicker", { opacity: 1, x: -10 }, { opacity: 1, x: 0, duration: 0.25 }, 0.0);
+      tl.fromTo("#s04-h1", { clipPath: "inset(0 76% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.46, ease: "power4.inOut" }, 0.0);
+      tl.fromTo("#s04-h2", { y: 85, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: "back.out(1.35)" }, 0.20);
+      tl.fromTo("#s04-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.34, ease: "power2.out" }, 0.34);
+      tl.fromTo("#s04-copy", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.34, ease: "power2.out" }, 0.44);
+      tl.fromTo("#s04-xl", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.24 }, 0.60);
+      tl.fromTo("#s04-yl", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.24 }, 0.72);
+      tl.fromTo("#s04-xfill", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power2.out" }, 0.68);
+      tl.fromTo("#s04-yfill", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power2.out" }, 0.82);
+      tl.fromTo("#s04-foot", { opacity: 0 }, { opacity: 1, duration: 0.28 }, 0.90);
+      tl.fromTo("#s04-puck", { opacity: 0, scale: 0.35, transformOrigin: "center center" }, { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(2.2)" }, 1.05);
+      tl.fromTo("#s04-puck-halo", { opacity: 0, scale: 0.65, transformOrigin: "center center" }, { opacity: 1, scale: 1.08, duration: 0.42, ease: "power2.out" }, 1.10);
+      tl.to("#s04-puck-halo", { scale: 1.24, opacity: 0, duration: 0.58, ease: "power1.out" }, 1.58);
+      tl.fromTo("#s04-puck-halo", { opacity: 0.4, scale: 1.02, transformOrigin: "center center" }, { opacity: 0, scale: 1.32, duration: 0.70, ease: "power1.out", immediateRender: false }, 2.25);
+      tl.fromTo("#s04-frame", { scale: 1, x: 0 }, { scale: 1.025, x: -8, duration: 3.1, ease: "sine.inOut", immediateRender: false }, 0.7);
+      window.__timelines["s04"] = tl;
+    })();
+  </script>
+</template>
