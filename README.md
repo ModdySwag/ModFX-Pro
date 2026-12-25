@@ -169,3 +169,7 @@ ModFX Pro is free software: you can redistribute it and/or modify it under the t
 The Windows build uses **JUCE 9.0.4**, dual-licensed under AGPLv3 and a commercial licence. This release is distributed under the AGPLv3 route. JUCE includes the Steinberg VST3 SDK 3.8.0 (MIT) and other compatible third-party components. Fonts are Barlow Condensed and IBM Plex Mono under the SIL Open Font License 1.1. Full notices and links are in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md). The installer embeds Microsoft’s VC++ x64 redistributable and runs it only if required; that Microsoft component is not part of ModFX Pro’s AGPL source.
 
 ModFX Pro is built by Moddy Audio. Product contact: [admin@moddys.net](mailto:admin@moddys.net) or [GitHub issues](https://github.com/ModdySwag/ModFX-Pro/issues).
+
+---
+
+**More from Moddy:** [the whole portfolio — every project and page in one place →](https://moddys.net/portfolio/)
